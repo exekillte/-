@@ -3,6 +3,22 @@
 Repository: `exekillte/Mini-Program`  
 Branch: `main`
 
+## Repository dashboard refresh — 2026-12-10
+
+- Rebuilt the root `README.md` as the human-facing latest-version panel, with separate current-maintained and historical-snapshot sections.
+- Updated `catalog.json` as the machine-readable index: current public versions are distinguished from legacy HTML snapshots; the public PDF 工坊 HTML is explicitly marked as an old snapshot, not the maintained 1.1.4 release.
+- Synchronized the FlClash Android guide with routing script `2026-12-10.1`, including the `🌐 Google+Meta` selector and Meta / Muse acceptance notes.
+- Strengthened `AGENTS.md` and `docs/FILE_DELIVERY_POLICY.md` with a mandatory pre-commit credential / subscription-link audit.
+
+| Path | Purpose |
+|---|---|
+| `README.md` | Human-facing latest-version dashboard |
+| `catalog.json` | Machine-readable program index and release status |
+| `AGENTS.md` | Mandatory repository agent workflow and public security gate |
+| `docs/FILE_DELIVERY_POLICY.md` | File delivery, versioning and credential security policy |
+| `network/flclash-android/README.md` | Android setup guide synchronized to the current shared routing script |
+
+
 ## Clash Verge Rev / FlClash 智能分流配置
 
 Latest script version: `2026-12-10.1`  

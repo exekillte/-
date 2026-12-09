@@ -5,7 +5,7 @@
 - 客户端：FlClash（Android）
 - 配置方式：JavaScript 脚本覆写
 - 脚本来源：`network/clash-verge-rev/clash-verge-rev-extension.js`
-- 当前脚本版本：`2026-11-24.1`
+- 当前脚本版本：`2026-12-10.1`
 - 脚本 Raw URL：<https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js>
 
 > 本流程记录的是本次成功操作路径。FlClash 后续版本可能调整菜单名称或位置；若界面不同，以当前版本实际显示为准。
@@ -63,7 +63,7 @@
 |---|---|---|
 | 💬 ChatGPT | ♻️ GPT自动 / 🛟 GPT故障转移 / 🖐 GPT手动 | URLTest 默认、Fallback 备用、Select 手动 |
 | 🐙 GitHub | ♻️ GitHub自动 | URLTest；可手动选择其他节点 |
-| 🌐 Google | ♻️ Google自动 | URLTest |
+| 🌐 Google+Meta | ♻️ Google自动 | URLTest |
 | 📱 TikTok | ♻️ TikTok自动 | URLTest |
 | 🪆 俄站 | ♻️ 俄站自动 | URLTest |
 | ☁️ OneDrive | ♻️ OneDrive自动 | URLTest |
@@ -75,7 +75,7 @@
 
 各顶层业务组应选择对应的自动组，而不是固定选择某一条单独节点。ChatGPT 组尤其要确认上层选择的是 `♻️ GPT自动`，否则会绕过自动故障转移。
 
-### GPT 策略组（2026-11-24.1）
+### GPT 策略组（2026-12-10.1）
 
 顶层「💬 ChatGPT」只保留三个入口：
 
@@ -87,12 +87,14 @@
 
 主页 HTTP 探测不是 WebSocket Upgrade 或模型流式传输测试。健康检查通过不代表账号登录、Cloudflare 验证、WebSocket、消息提交和长时间流式响应全部正常。代理组切换也不能迁移已经建立的旧连接。
 
-### 其他业务自动组（2026-11-24.1）
+`🌐 Google+Meta` 同时承载 Google 与 Meta 主要产品域名，包括 Facebook、Instagram、Messenger、Threads、WhatsApp、Meta AI 和 Muse。其自动健康检查仍只探测 Google 204；探测通过不代表 Meta / Muse 服务端开放了当前地区或账号资格。
+
+### 其他业务自动组（2026-12-10.1）
 
 | 自动组 | 检测间隔 | 超时 | 容差 | 失败阈值 | 健康检查目标 |
 |---|---:|---:|---:|---:|---|
 | GitHub | 60 秒 | 5000ms | 100ms | 1 | GitHub 首页，HTTP 200 |
-| Google | 60 秒 | 5000ms | 100ms | 1 | Google `generate_204`，HTTP 204 |
+| Google+Meta（仅 Google 204 探测） | 60 秒 | 5000ms | 100ms | 1 | Google `generate_204`，HTTP 204 |
 | TikTok | 90 秒 | 5000ms | 80ms | 1 | TikTok 首页，HTTP 200/301/302 |
 | 俄站 | 120 秒 | 5000ms | 80ms | 1 | Yandex，HTTP 200/301/302 |
 | OneDrive | 90 秒 | 5000ms | 80ms | 1 | OneDrive 首页，HTTP 200/301/302 |
@@ -123,8 +125,10 @@ Bilibili 组不自动测速，默认选择 `DIRECT`。需要观看仅限港澳�
 | 测试网站 | 预期策略 |
 |---|---|
 | ChatGPT | 💬 ChatGPT → ♻️ GPT自动 |
-| Gemini | 🌐 Google → ♻️ Google自动 |
-| YouTube | 🌐 Google → ♻️ Google自动 |
+| Gemini | 🌐 Google+Meta → ♻️ Google自动 |
+| YouTube | 🌐 Google+Meta → ♻️ Google自动 |
+| Facebook / Instagram / WhatsApp / Threads | 🌐 Google+Meta |
+| Meta AI / Muse | 🌐 Google+Meta（服务资格仍由 Meta 决定） |
 | Reddit | 🌍 国际默认 → ♻️ 国际自动 |
 | GitHub / Raw / Release / S3 下载 | 🐙 GitHub → ♻️ GitHub自动 |
 | R34 / Pornhub / RedGIFs / 成人 ASMR | 🔞 成人网站 → 当前国家自动组 |
@@ -164,4 +168,4 @@ Android 与桌面端共用同一份分流脚本。更新时：
 3. 保存后重新预览、应用并执行本指南的验收项目。
 4. 不要把机场订阅地址、账号凭据或设备专属信息写入公开脚本或文档。
 
-相关桌面端脚本说明：[`network/clash-verge-rev/README.md`](../clash-verge-rev/README.md)。两端共用 `2026-11-24.1` 脚本。
+相关桌面端脚本说明：[`network/clash-verge-rev/README.md`](../clash-verge-rev/README.md)。两端共用 `2026-12-10.1` 脚本。

@@ -12,7 +12,10 @@
       "installUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/userscripts/chaoxing-question-export/chaoxing-question-export.user.js",
       "updateUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/userscripts/chaoxing-question-export/chaoxing-question-export.user.js",
       "documentationPath": "userscripts/chaoxing-question-export/README.md",
-      "notes": "基于用户已测试的 v1.3.0；本次仅增加 GitHub 分发与自动更新元数据。"
+      "notes": "当前公开维护版本。固定 Raw 地址同时用于安装与后续更新；使用说明位于同目录。",
+      "releaseStatus": "current-public",
+      "lastPublishedAt": "2026-11-07",
+      "downloadUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/userscripts/chaoxing-question-export/chaoxing-question-export.user.js"
     },
     {
       "id": "clash-verge-rev-stable-routing",
@@ -24,7 +27,11 @@
       "sourceUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js",
       "documentationPath": "network/clash-verge-rev/README.md",
       "androidGuidePath": "network/flclash-android/README.md",
-      "notes": "桌面端 Clash Verge Rev 与 Android FlClash 共用同一份脚本。Google 顶层组更名为 Google+Meta（保留🌐图标和Google自动URLTest子组），恢复四条Antigravity Google认证/Code Assist规则，并新增Meta、Facebook、Instagram、Messenger、Threads、WhatsApp、Meta AI、Muse、Llama、Quest/Oculus主要域名；GitHub专用URLTest覆盖网页/API/Raw/Release和三个S3下载域名；Bilibili默认DIRECT、手动选择港澳台；成人网站覆盖96个域名，国家内自动择优、跨国家手动切换。"
+      "notes": "当前最新公开源码为 2026-12-10.1。桌面端 Clash Verge Rev 与 Android FlClash 共用此脚本。JavaScript 编译与模拟订阅回归测试通过；真实机场订阅、Meta/Muse 服务可用性及长连接稳定性仍待实机验收。",
+      "releaseStatus": "testing-public",
+      "lastPublishedAt": "2026-12-10",
+      "downloadUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js",
+      "changelogPath": "network/clash-verge-rev/CHANGELOG.md"
     },
     {
       "id": "pdf-toolbox",
@@ -32,8 +39,14 @@
       "type": "html-app",
       "status": "available",
       "sourcePath": "apps/pdf-toolbox.html",
-      "downloadUrl": "https://github.com/exekillte/Mini-Program/raw/refs/heads/main/apps/pdf-toolbox.html",
-      "notes": "原根目录 PDF工坊 的同内容 HTML 便捷副本"
+      "downloadUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-toolbox.html",
+      "notes": "此路径仅是 2025-12-24 的公开 HTML 历史快照，不是当前维护版。PDF 工坊 1.1.4 已在私有仓库定版；不要把此公开快照标记为最新版。",
+      "version": "snapshot-2025-12-24",
+      "releaseStatus": "legacy-snapshot",
+      "lastPublishedAt": "2025-12-24",
+      "latestMaintainedVersion": "1.1.4",
+      "latestMaintainedVisibility": "private",
+      "legacyAliasPath": "PDF工坊"
     },
     {
       "id": "pdf-merge",
@@ -41,8 +54,12 @@
       "type": "html-app",
       "status": "available",
       "sourcePath": "apps/pdf-merge.html",
-      "downloadUrl": "https://github.com/exekillte/Mini-Program/raw/refs/heads/main/apps/pdf-merge.html",
-      "notes": "原根目录 PDF合并 的同内容 HTML 便捷副本"
+      "downloadUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-merge.html",
+      "notes": "公开仓库保留的历史 HTML 快照（2025-12-24）；未登记后续正式版本，不保证为当前维护版。",
+      "version": "snapshot-2025-12-24",
+      "releaseStatus": "legacy-snapshot",
+      "lastPublishedAt": "2025-12-24",
+      "legacyAliasPath": "PDF合并"
     },
     {
       "id": "pdf-extract",
@@ -50,8 +67,13 @@
       "type": "html-app",
       "status": "available",
       "sourcePath": "apps/pdf-extract.html",
-      "downloadUrl": "https://github.com/exekillte/Mini-Program/raw/refs/heads/main/apps/pdf-extract.html",
-      "notes": "原根目录 PDF提取与导出 的同内容 HTML 便捷副本"
+      "downloadUrl": "https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-extract.html",
+      "notes": "公开仓库保留的历史 HTML 快照（2025-12-24）；未登记后续正式版本，不保证为当前维护版。",
+      "version": "snapshot-2025-12-24",
+      "releaseStatus": "legacy-snapshot",
+      "lastPublishedAt": "2025-12-24",
+      "legacyAliasPath": "PDF提取与导出"
     }
-  ]
+  ],
+  "catalogUpdatedAt": "2026-12-10"
 }

@@ -1,44 +1,52 @@
 # Mini-Program
 
-个人小程序、浏览器脚本与实用配置源码库。
+公开可复用工具的源码与下载入口。**正式公开版本以本仓库 `main` 分支的固定路径为准。**
 
-**源码主库：** 本仓库 `main` 分支。后续程序的正式源码、版本和说明以 GitHub 为准；网盘同步不再作为源码主存储。
+> 找最新版时，先看下面的「当前维护版本」；不要从旧 commit、聊天附件或根目录历史副本中猜版本。
 
-## 目录约定
+## 当前维护版本
 
-- `apps/`：独立网页应用（HTML/CSS/JS）。
-- `userscripts/`：Tampermonkey 用户脚本。
-- `extensions/`：独立浏览器扩展。
-- `network/`：网络工具、代理客户端配置与扩展脚本。
-- `archive-manifests/`：正式归档文件索引。
-- `catalog.json`：程序目录，供后续个人工具首页读取。
+| 工具 | 当前版本 | 状态 | 最新源码 / 下载 | 使用说明 |
+|---|---|---|---|---|
+| 学习通作业图文导出（AI友好版） | `1.3.1` | 维护中 | [安装 / 更新脚本](https://raw.githubusercontent.com/exekillte/Mini-Program/main/userscripts/chaoxing-question-export/chaoxing-question-export.user.js) | [使用说明](userscripts/chaoxing-question-export/README.md) |
+| Clash Verge Rev / FlClash 智能分流 | `2026-12-10.1` | **试运行** | [获取最新版 JS（Raw）](https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js) | [桌面端](network/clash-verge-rev/README.md) · [Android](network/flclash-android/README.md) · [更新日志](network/clash-verge-rev/CHANGELOG.md) |
 
-## 当前收录
+**Clash 版本状态说明：** JavaScript 编译和模拟订阅回归测试已通过；真实机场环境、Meta / Muse 服务可用性及长连接稳定性仍需实际验收。因此 `2026-12-10.1` 是当前最新公开源码，但仍标记为试运行，不等于已完成生产环境验收。
 
-| 程序 | 类型 | 版本 | 状态 |
-|---|---|---:|---|
-| 学习通作业图文导出（AI友好版） | Tampermonkey 用户脚本 | 1.3.1 | 使用中 |
-| Clash Verge Rev / FlClash 智能分流扩展 | 代理客户端共享分流脚本 | 2026-12-10.1 | 试运行，真实长连接稳定性待实测 |
+## 历史 / 兼容下载
 
-### 学习通作业图文导出
+以下文件仍可下载，但不能与当前维护版本混为一谈。
 
-- [安装脚本](https://raw.githubusercontent.com/exekillte/Mini-Program/main/userscripts/chaoxing-question-export/chaoxing-question-export.user.js)
-- [使用说明](userscripts/chaoxing-question-export/README.md)
+| 工具 | 公开文件状态 | 下载入口 | 说明 |
+|---|---|---|---|
+| PDF 工坊 | `2025-12-24` 历史 HTML 快照 | [旧版 HTML](https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-toolbox.html) | 当前维护版为 **1.1.4**，不在本公开仓库；此处文件不是最新版。 |
+| PDF 合并 | `2025-12-24` 历史 HTML 快照 | [HTML 文件](https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-merge.html) | 未登记后续正式版本，不应仅凭此文件判断当前维护状态。 |
+| PDF 提取与导出 | `2025-12-24` 历史 HTML 快照 | [HTML 文件](https://raw.githubusercontent.com/exekillte/Mini-Program/main/apps/pdf-extract.html) | 未登记后续正式版本，不应仅凭此文件判断当前维护状态。 |
 
-### 网络配置与智能分流
+PDF 工具的公开规范路径统一位于 `apps/`。根目录下的中文同名文件是历史兼容副本，与 `apps/` 对应文件内容相同，不代表更新版本。
 
-- [网络配置总目录](network/README.md)
-- [统一分流脚本源码（2026-12-10.1）](https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js)
-- [Clash Verge Rev 桌面端说明](network/clash-verge-rev/README.md)
-- [FlClash Android 操作流程](network/flclash-android/README.md)
-- [版本记录](network/clash-verge-rev/CHANGELOG.md)
+## 目录导航
 
-Android 版 FlClash 与桌面端共用同一份分流脚本。ChatGPT 保留 URLTest + Fallback + 手动子组；GitHub 新增专用 URLTest 自动分流并补齐三个 GitHub S3 下载域名；Bilibili 保留默认 DIRECT 的手动港澳台选择器；成人网站新增 96 个域名的独立策略组，国家内自动择优、跨国家手动切换。HTTP 探测不能保证 SSE/WebSocket 长连接不中断，也不能迁移已建立的旧连接。安卓端需要在当前订阅的「覆写」设置中绑定 JavaScript 脚本，具体步骤见 Android 操作指南。
+- [程序目录（机器可读）](catalog.json) — 每个工具的版本、状态、固定路径和下载地址。
+- [网络工具总目录](network/README.md) — Clash Verge Rev / FlClash 共享分流方案。
+- [正式归档索引](archive-manifests/UPLOADED_FILES.md) — 已归档成果与版本记录。
+- [文件交付与版本管理规范](docs/FILE_DELIVERY_POLICY.md) — 固定路径、版本、校验和安全规则。
 
-## 版本维护约定
+## 怎样判断最新版
 
-1. 修改前先读取仓库当前版本，避免覆盖较新的改动。
-2. 正式发布时更新脚本头部的版本标识和对应说明。
-3. 用户脚本尽量使用稳定的 Raw URL 作为 `@downloadURL` 和 `@updateURL`。
-4. 删除程序时先从 `catalog.json` 标记下架或移除目录项；Git 历史保留版本变更记录。
-5. 不把账号密码、访问令牌、机场订阅链接或私人配置提交到公开仓库。
+1. **先看本页「当前维护版本」**，只使用表格中的固定 Raw 地址。
+2. `catalog.json` 是程序目录的机器可读索引；本页是便于人直接查找的入口。
+3. 需要了解改动时，打开项目目录中的 `CHANGELOG.md`。
+4. 需要恢复旧版本时，使用 GitHub 的 Commits 历史；不要把旧 commit 链接当成最新版下载地址。
+5. 状态含义：`维护中` = 当前公开维护版本；`试运行` = 自动化测试通过但实机验收未完成；`历史快照` = 仅保留旧文件，不承诺是当前最新版。
+
+## 安全边界
+
+本仓库是 **Public**。这里只放可公开的通用源码、工具和规则逻辑，不放个人机场订阅链接、订阅 Token、节点配置、账号密码、Cookie、API Key、私人日志或身份资料。订阅链接等同访问凭证，应单独加密保存；不能因为分流脚本是公开的，就把实际订阅也一起公开。
+
+## 仓库维护
+
+- `main` 是公开源码主分支；正式文件使用稳定路径，更新时覆盖原路径。
+- Git commit 历史负责保存版本，不额外堆积 `final2`、`final3` 等重复文件。
+- 每次正式更新同步维护 `catalog.json`、本页入口、项目说明和归档索引。
+- 发布前必须执行凭证 / 私人数据检查；具体要求见 [安全门禁](docs/FILE_DELIVERY_POLICY.md#public-release-security-gate)。
