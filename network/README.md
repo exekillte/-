@@ -11,13 +11,22 @@
 
 电脑端 Clash Verge Rev 与 Android 端 FlClash 共用同一份 JavaScript 分流脚本，避免两端的业务规则长期分叉。
 
-- **当前脚本版本：** `2026-11-24.1`
+- **当前脚本版本：** `2026-12-10.1`
 - **统一脚本源码：** [clash-verge-rev-extension.js](clash-verge-rev/clash-verge-rev-extension.js)
 - **桌面端使用说明：** [Clash Verge Rev 智能分流扩展](clash-verge-rev/README.md)
 - **安卓端操作流程：** [FlClash Android 网络分流配置流程](flclash-android/README.md)
+- **Google+Meta：** 顶层选择器保留 🌐 图标并合并 Google 与 Meta 主要产品域名；Google 四条 Antigravity 认证 / Code Assist 规则已恢复，Meta 规则在源码中独立分隔，覆盖 Facebook、Instagram、Messenger、Threads、WhatsApp、Meta AI、Muse、Llama、Quest / Oculus。
 - **GitHub：** 专用 URLTest 自动择优，网页/API/Raw/Release 相关域名统一分流。
 - **Bilibili：** 独立手动选择器，默认 DIRECT；手动选港澳台节点后在规则模式下强制代理。
 - **成人网站：** 96 个成人内容域名统一分流；国家内 URLTest 自动择优，国家之间手动切换以维持 Cloudflare 地区会话。
+
+### Google + Meta 合并策略组
+
+- 顶层：`🌐 Google+Meta`，保留原 🌐 图标；不另建 Meta 策略组。
+- 自动子组：`♻️ Google自动`，保持原美国 / 新加坡 / 日本自动候选和 Google 204 健康检查参数。
+- Google 规则区块显式包含 `accounts.google.com`、`oauth2.googleapis.com`、`cloudcode-pa.googleapis.com`、`daily-cloudcode-pa.googleapis.com` 四条 Antigravity 规则。
+- Meta 规则在源码中使用独立的显著分隔区，覆盖 Meta、Facebook、Instagram、Messenger、Threads、WhatsApp、Meta AI、Muse、Llama、Meta Quest / Oculus 等主要域名。
+- Google 自动组只探测 Google 204，不代表 Meta / Muse 服务可用；Muse 的地区开放和账号资格仍由 Meta 服务端决定。
 
 ### ChatGPT 代理组
 

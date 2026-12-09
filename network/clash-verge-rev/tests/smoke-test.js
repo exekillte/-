@@ -30,6 +30,7 @@ const groups = output["proxy-groups"];
 const group = name => groups.find(item => item.name === name);
 const github = group("🐙 GitHub");
 const githubAuto = group("♻️ GitHub自动");
+const googleMeta = group("🌐 Google+Meta");
 const bilibili = group("📺 哔哩哔哩");
 const adult = group("🔞 成人网站");
 const adultJapan = group("♻️ 成人日本自动");
@@ -116,6 +117,23 @@ for (const domain of [
 ]) {
   assert.ok(rules.includes("DOMAIN-SUFFIX," + domain + ",🔞 成人网站"), "missing adult route: " + domain);
 }
+const googleAuthHosts = ["accounts.google.com","oauth2.googleapis.com","cloudcode-pa.googleapis.com","daily-cloudcode-pa.googleapis.com"];
+for (const host of googleAuthHosts) {
+  assert.ok(rules.includes("DOMAIN," + host + ",🌐 Google+Meta"), "missing restored Google / Antigravity route: " + host);
+}
+assert.ok(indexOfRule("DOMAIN,accounts.google.com,") < indexOfRule("DOMAIN-SUFFIX,google.com,"), "explicit Google auth rules must precede broad suffix rules");
+const metaDomains = [
+  "meta.com","atmeta.com","meta.ai","muse.ai","metaaiusercontent.com","metaaivm.com","llama.com","vibes.ai",
+  "facebook.com","facebook.net","facebookmail.com","fb.com","fb.me","fb.watch","fbcdn.com","fbcdn.net","fbsbx.com","fbsbx.net",
+  "instagram.com","cdninstagram.com","ig.me","igcdn.com","igtv.com","messenger.com","fbmessenger.com","m.me",
+  "threads.com","threads.net","whatsapp.com","whatsapp.net","whatsappbrand.com","wa.me",
+  "oculus.com","oculuscdn.com","oculusvr.com","oculusconnect.com","ocul.us"
+];
+for (const domain of metaDomains) {
+  assert.ok(rules.includes("DOMAIN-SUFFIX," + domain + ",🌐 Google+Meta"), "missing Meta route: " + domain);
+}
+assert.ok(indexOfRule("DOMAIN-SUFFIX,meta.com,") < indexOfRule("DOMAIN-SUFFIX,tiktok.com,"));
+assert.ok(indexOfRule("DOMAIN-SUFFIX,muse.ai,") < indexOfRule("GEOSITE,geolocation-!cn,"));
 assert.ok(indexOfRule("DOMAIN-SUFFIX,github.com,") >= 0);
 assert.ok(indexOfRule("DOMAIN-SUFFIX,githubusercontent.com,") >= 0);
 assert.ok(indexOfRule("DOMAIN-SUFFIX,githubassets.com,") >= 0);
@@ -129,13 +147,17 @@ assert.ok(indexOfRule("DOMAIN-SUFFIX,rule34.xxx,") < indexOfRule("GEOIP,CN,"));
 assert.ok(indexOfRule("DOMAIN-SUFFIX,rule34.xxx,") < indexOfRule("GEOSITE,geolocation-!cn,"));
 assert.ok(rules[rules.length - 1].startsWith("MATCH,"));
 
-assert.ok(group("🌐 Google"), "existing Google group must remain");
+assert.ok(googleMeta, "Google+Meta parent selector must exist");
+assert.equal(googleMeta.type, "select");
+assert.equal(googleMeta["default-selected"], "♻️ Google自动");
+assert.ok(googleMeta.proxies.includes("♻️ Google自动"));
+assert.ok(!group("🌐 Google"), "old Google-only selector name must be removed");
 assert.ok(group("🌍 国际默认"), "existing international default group must remain");
 assert.ok(group("♻️ 国际自动"), "existing international auto group must remain");
 assert.equal(group("♻️ 国际自动").url, "https://www.gstatic.com/generate_204");
 assert.equal(group("♻️ 国际自动").interval, 60);
 assert.equal(group("♻️ 国际自动").lazy, true);
-assert.equal(groups.filter(item => ["💬 ChatGPT","🐙 GitHub","🌐 Google","📱 TikTok","🪆 俄站","☁️ OneDrive","🎮 Steam","🇨🇳 国内直连","📺 哔哩哔哩","🔞 成人网站","🌍 国际默认"].includes(item.name)).length, 11);
+assert.equal(groups.filter(item => ["💬 ChatGPT","🐙 GitHub","🌐 Google+Meta","📱 TikTok","🪆 俄站","☁️ OneDrive","🎮 Steam","🇨🇳 国内直连","📺 哔哩哔哩","🔞 成人网站","🌍 国际默认"].includes(item.name)).length, 11);
 assert.equal(JSON.stringify(output.proxies), originalProxies, "original proxy nodes must remain unchanged");
 
-console.log("PASS: GitHub S3 routes, Bilibili manual HK/MO/TW routing, adult country-sticky pools, adult domains, rule priority, and existing groups.");
+console.log("PASS: Google+Meta selector, four Antigravity Google routes, Meta/Muse domains, GitHub S3 routes, Bilibili manual routing, adult country-sticky pools, rule priority, and existing groups.");

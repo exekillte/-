@@ -1,6 +1,6 @@
 # Clash Verge Rev 智能分流扩展
 
-- 版本标识：`2026-11-24.1`
+- 版本标识：`2026-12-10.1`
 - 状态：**试运行；脚本结构与模拟配置已验证，真实机场长连接稳定性待实测**
 - 类型：Clash Verge Rev / FlClash 共用的 Mihomo 订阅扩展脚本
 - 入口：`main(config, profileName)`
@@ -26,6 +26,7 @@
 8. 新增 **GitHub** 专用 URLTest 组，使用 GitHub 首页 HTTP 200 检查；网页、API、Raw、Release、资源文件和 Pages 域名统一分流。
 9. 新增 **Bilibili** 手动选择组，默认 `DIRECT`；只有手动选中香港、澳门或台湾节点时才代理，规则置于国内 GEOSITE/GEOIP 兜底之前。
 10. 新增 **成人网站**独立策略组，覆盖 96 个成人视频、直播、图片图库、漫画动画和成人音频域名；按国家建立 URLTest 子组，同国家自动择优，跨国家由用户手动决定。
+11. 将 Google 顶层组更名为 **Google+Meta**，保留 🌐 图标和原 Google 自动测速子组；恢复四条 Antigravity Google 认证 / Code Assist 规则，并新增 Facebook、Instagram、Messenger、Threads、WhatsApp、Meta AI、Muse、Llama、Meta Quest 等主要域名。Google 与 Meta 规则在源码中分为两个显著独立区块。
 
 ## 策略组
 
@@ -35,7 +36,7 @@
 | 💬 ChatGPT | 🛟 GPT故障转移 | Fallback | 备用策略，按地区优先顺序选择首个健康节点 |
 | 💬 ChatGPT | 🖐 GPT手动 | Select | 用户手动选择单个节点 |
 | 🐙 GitHub | ♻️ GitHub自动 | URLTest | GitHub 专用探测与统一分流；也可手动选择节点 |
-| 🌐 Google | ♻️ Google自动 | URLTest | Google / Gemini / YouTube |
+| 🌐 Google+Meta | ♻️ Google自动 | URLTest | Google / Gemini / YouTube + Meta 主要服务（Facebook、Instagram、WhatsApp、Threads、Muse、Meta AI、Quest 等） |
 | 📱 TikTok | ♻️ TikTok自动 | URLTest | TikTok |
 | 🪆 俄站 | ♻️ 俄站自动 | URLTest | 俄罗斯站点 |
 | ☁️ OneDrive | ♻️ OneDrive自动 | URLTest | OneDrive |
@@ -44,6 +45,30 @@
 | 📺 哔哩哔哩 | DIRECT / 港澳台节点 | Select | 默认直连；手动选港澳台节点后强制代理 |
 | 🔞 成人网站 | 各国家成人自动 / 成人手动 | Select + URLTest | 国家内自动择优；跨国家手动切换 |
 | 🌍 国际默认 | ♻️ 国际自动 | URLTest | 未单独分类的国际网站 |
+
+## Google + Meta 合并分流
+
+顶层选择器名称为 `🌐 Google+Meta`，沿用原 🌐 图标；没有新建独立 Meta 策略组。其自动子组仍叫 `♻️ Google自动`，节点池、默认选择和 URLTest 参数均保持原样。
+
+### Google / Gemini / YouTube
+- 保留原有 Google、Gemini、YouTube 域名规则。
+- 明确恢复四条 Antigravity 规则：`accounts.google.com`、`oauth2.googleapis.com`、`cloudcode-pa.googleapis.com`、`daily-cloudcode-pa.googleapis.com`。
+- 四条显式规则放在宽泛的 `google.com` / `googleapis.com` 后缀规则之前，便于日志识别与维护。
+
+### Meta 产品域名
+Meta 规则在 JavaScript 源码中使用独立的大型注释分隔区，与 Google 规则肉眼区分，但全部进入同一个 `🌐 Google+Meta` 组。
+
+覆盖主要入口：
+- **Meta / AI / Muse：** `meta.com`、`atmeta.com`、`meta.ai`、`muse.ai`、`metaaiusercontent.com`、`metaaivm.com`、`llama.com`、`vibes.ai`。
+- **Facebook：** `facebook.com`、`facebook.net`、`facebookmail.com`、`fb.com`、`fb.me`、`fb.watch`、`fbcdn.com`、`fbcdn.net`、`fbsbx.com`、`fbsbx.net`。
+- **Instagram：** `instagram.com`、`cdninstagram.com`、`ig.me`、`igcdn.com`、`igtv.com`。
+- **Messenger：** `messenger.com`、`fbmessenger.com`、`m.me`。
+- **Threads：** `threads.com`、`threads.net`。
+- **WhatsApp：** `whatsapp.com`、`whatsapp.net`、`whatsappbrand.com`、`wa.me`。
+- **Meta Quest / Oculus：** `oculus.com`、`oculuscdn.com`、`oculusvr.com`、`oculusconnect.com`、`ocul.us`。
+
+### 健康检查边界
+`♻️ Google自动` 仍使用 `https://www.google.com/generate_204`（HTTP 204）作为唯一健康检查目标。它只验证 Google 探测地址的连通性，不等于 Facebook、Instagram 或 Muse 的服务可用性测试。若 Meta 服务自身仍提示地区未开放、账号不符合资格或处于等待名单，代理规则不能绕过服务端的地区/账号限制；应区分网络出口问题与产品开放范围。
 
 ## ChatGPT 自动组参数
 
@@ -169,7 +194,7 @@ Cloudflare 官方说明，挑战可能由 IP 声誉、历史风险评分和 Bot 
 2. 打开目标订阅的「扩展脚本」。
 3. 获取 [最新 Raw 源码](https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js)，完整替换旧脚本并保存。
 4. 更新订阅，检查扩展脚本日志和配置校验结果。
-5. 检查新增 `🐙 GitHub`、`📺 哔哩哔哩` 与 `🔞 成人网站` 三个策略组；GitHub 顶层默认指向 `♻️ GitHub自动`，Bilibili 默认选中 `DIRECT`，成人网站默认选择节点数量最多的国家池。首次使用 R34 前，如需保持当前 Cloudflare 国家会话，请手动选中当前正在使用的国家自动组。
+5. 检查新增/更名后的 `🌐 Google+Meta`、`🐙 GitHub`、`📺 哔哩哔哩` 与 `🔞 成人网站` 策略组；Google+Meta 顶层默认仍指向 `♻️ Google自动`，GitHub 顶层默认指向 `♻️ GitHub自动`，Bilibili 默认选中 `DIRECT`，成人网站默认选择节点数量最多的国家池。首次使用 R34 前，如需保持当前 Cloudflare 国家会话，请手动选中当前正在使用的国家自动组。
 6. 打开代理页面，进入顶层「💬 ChatGPT」组。
 7. **确认顶层实际选择的是「♻️ GPT自动」**。若仍显示单独节点或旧选择，手动切换一次。
 8. 只有需要备用策略时，才选择「🛟 GPT故障转移」；手动测试单节点时选择「🖐 GPT手动」。
@@ -182,7 +207,7 @@ Cloudflare 官方说明，挑战可能由 IP 声誉、历史风险评分和 Bot 
 - 如果输出中途断开，记录当时顶层 ChatGPT 选择的子组、实际节点、时间及是否发生切换。
 - 如果要对比 URLTest 与 Fallback，请一次只选择一个策略，避免把手动节点选择误当成自动组行为。
 
-## 其他业务自动组（2026-11-24.1）
+## 其他业务自动组（2026-12-10.1）
 
 | 自动组 | 健康检查地址 | 预期状态 | 间隔 | 超时 | 容差 | `max-failed-times` | `lazy` |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -194,7 +219,7 @@ Cloudflare 官方说明，挑战可能由 IP 声誉、历史风险评分和 Bot 
 | ♻️ Steam自动 | `https://store.steampowered.com/` | 200/301/302 | 120 秒 | 5000ms | 80ms | 1 | true |
 | ♻️ 国际自动 | `https://www.gstatic.com/generate_204` | 204 | 60 秒 | 5000ms | 100ms | 1 | true |
 
-Google 自动候选仍为美国、新加坡、日本；台湾和香港保留在手动节点列表中，以免自动出口在不同地区间频繁变化而影响 Google 账号、付款或地区服务。若需要测试台湾/香港，应在 Google 顶层组中手动选择对应节点。
+Google+Meta 自动候选仍为美国、新加坡、日本；台湾和香港保留在手动节点列表中，以免自动出口在不同地区间频繁变化而影响 Google 账号、付款或地区服务。若需要测试台湾/香港，应在 Google 顶层组中手动选择对应节点。
 
 `lazy: true` 表示该自动组未被选中时不做周期检测；对应业务组被规则实际使用、且父级选择自动组时才执行检测。`max-failed-times: 1` 用于降低连接失败后触发主动健康检查的门槛。URLTest 仍按各自健康检查 URL 的延迟择优，不等同于真实网页完整加载、下载吞吐量或流式连接质量。
 
@@ -202,7 +227,7 @@ Google 自动候选仍为美国、新加坡、日本；台湾和香港保留在�
 
 Clash Verge Rev 有已报告问题：手动延迟测试可能不应用策略组的 `expected-status`，并覆盖 URLTest 使用的同 URL 健康状态（[Issue #8531](https://github.com/clash-verge-rev/clash-verge-rev/issues/8531)）；另有 Windows 界面显示旧测速缓存、与内核健康记录不同步的报告（[Issue #8646](https://github.com/clash-verge-rev/clash-verge-rev/issues/8646)）。因此，单节点显示绿色不一定代表它通过了 Google 组要求的 HTTP 204 检查。应以对应自动组的健康状态和真实业务访问结果综合判断。
 
-原有国内直连和国际默认 MATCH 兜底保持不变；本版仅在前置业务规则中新增 GitHub 专用代理和 Bilibili 可手动切换的直连默认选择器。
+原有国内直连和国际默认 MATCH 兜底保持不变；本版在前置业务规则中合并 Google 与 Meta 的主要域名分流，并保留 GitHub 专用代理和 Bilibili 可手动切换的直连默认选择器。
 
 ## 重要限制
 

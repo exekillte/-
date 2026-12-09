@@ -18,7 +18,7 @@
 | 程序 | 类型 | 版本 | 状态 |
 |---|---|---:|---|
 | 学习通作业图文导出（AI友好版） | Tampermonkey 用户脚本 | 1.3.1 | 使用中 |
-| Clash Verge Rev / FlClash 智能分流扩展 | 代理客户端共享分流脚本 | 2026-11-24.1 | 试运行，真实长连接稳定性待实测 |
+| Clash Verge Rev / FlClash 智能分流扩展 | 代理客户端共享分流脚本 | 2026-12-10.1 | 试运行，真实长连接稳定性待实测 |
 
 ### 学习通作业图文导出
 
@@ -28,7 +28,7 @@
 ### 网络配置与智能分流
 
 - [网络配置总目录](network/README.md)
-- [统一分流脚本源码（2026-11-24.1）](https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js)
+- [统一分流脚本源码（2026-12-10.1）](https://raw.githubusercontent.com/exekillte/Mini-Program/main/network/clash-verge-rev/clash-verge-rev-extension.js)
 - [Clash Verge Rev 桌面端说明](network/clash-verge-rev/README.md)
 - [FlClash Android 操作流程](network/flclash-android/README.md)
 - [版本记录](network/clash-verge-rev/CHANGELOG.md)

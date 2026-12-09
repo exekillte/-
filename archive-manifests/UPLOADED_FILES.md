@@ -5,8 +5,8 @@ Branch: `main`
 
 ## Clash Verge Rev / FlClash 智能分流配置
 
-Latest script version: `2026-11-24.1`  
-Status: `testing` — JavaScript compilation and simulated inline-subscription tests passed. Real airport subscription testing, R34 Cloudflare challenge behavior, and long-running media-stream stability remain pending.
+Latest script version: `2026-12-10.1`  
+Status: `testing` — JavaScript compilation and simulated inline-subscription tests passed. Real airport subscription testing, Meta/Muse service availability, R34 Cloudflare challenge behavior, and long-running media-stream stability remain pending.
 
 | Path | Purpose |
 |---|---|
@@ -18,6 +18,23 @@ Status: `testing` — JavaScript compilation and simulated inline-subscription t
 | `network/flclash-android/README.md` | Android FlClash script creation, subscription binding, apply, verification and rollback workflow |
 | `README.md` | Repository entry point and workflow links |
 | `catalog.json` | Machine-readable program catalog, including Android guide path |
+
+### Version 2026-12-10.1
+
+- Renamed the Google parent selector to `🌐 Google+Meta`; preserved the original 🌐 icon, `♻️ Google自动` URLTest child, node candidates, and Google 204 health-check settings.
+- Restored four explicit Antigravity Google routes: `accounts.google.com`, `oauth2.googleapis.com`, `cloudcode-pa.googleapis.com`, and `daily-cloudcode-pa.googleapis.com`.
+- Added curated Meta product routes for Meta / Meta AI / Muse / Muse Code, Facebook, Instagram, Messenger, Threads, WhatsApp, Llama, Meta Quest, and legacy Oculus domains.
+- Kept Google and Meta rules in visually separate source-code sections while routing both to the same combined selector.
+- No changes to other business groups, node pools, DNS, TUN, domestic direct routing, or international fallback.
+
+#### Source verification
+
+| File | UTF-8 bytes | Git Blob SHA |
+|---|---:|---|
+| `network/clash-verge-rev/clash-verge-rev-extension.js` | 29541 | `a0758a34597345b41ce4d9d715ce48c19e71de61` |
+| `network/clash-verge-rev/tests/smoke-test.js` | 9327 | `2396efbc12288925dc24cbdc13627b10f682dd7e` |
+
+Validation: JavaScript syntax compilation and simulated inline-subscription behavior checks passed. The checks cover the combined selector, restored Google / Antigravity rules, curated Meta / Muse domains, rule priority, unchanged node list, and unchanged top-level group count. Actual service access after applying the script remains unverified; Google 204 health checks do not prove Meta / Muse availability.
 
 ### Version 2026-11-24.1
 

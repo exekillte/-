@@ -1,5 +1,5 @@
 // Clash Verge Rev 扩展脚本
-// 版本：2026-12-02.1 广工商网校域名国内直连规则补充
+// 版本：2026-12-10.1 Google+Meta 合并分流与 Antigravity / Muse 域名补充
 // 目标：真实节点筛选、业务分层、URLTest 自动择优、国内直连、未知国际默认代理。
 // 注意：URLTest 仅按指定健康检查 URL 的响应延迟择优，不代表吞吐量或丢包率。
 // 仅重建 proxy-groups 和 rules，不修改机场原始 proxies、DNS、TUN、订阅地址。
@@ -287,7 +287,7 @@ function main(config, profileName) {
 
   // Google：高频检查、较短超时、单次失败后主动复检；保留美国/新加坡/日本自动池，台湾/香港仍可手动选择。
   addService(
-    "🌐 Google", "♻️ Google自动", "url-test", googleAuto, googleManual,
+    "🌐 Google+Meta", "♻️ Google自动", "url-test", googleAuto, googleManual,
     { url: "https://www.google.com/generate_204", expectedStatus: "204", interval: 60, timeout: 5000, tolerance: 100, maxFailedTimes: 1, lazy: true }
   );
 
@@ -377,7 +377,7 @@ function main(config, profileName) {
   const GPT = "💬 ChatGPT";
   const GITHUB = "🐙 GitHub";
   const BILIBILI = "📺 哔哩哔哩";
-  const GOOGLE = "🌐 Google";
+  const GOOGLE = "🌐 Google+Meta";
   const TIKTOK = "📱 TikTok";
   const RU = "🪆 俄站";
   const ONEDRIVE = "☁️ OneDrive";
@@ -492,6 +492,14 @@ function main(config, profileName) {
     // Google / Gemini / YouTube：优先专用组，避免被国际默认规则抢先匹配。
     "DOMAIN,ai.google.dev," + GOOGLE,
     "DOMAIN,makersuite.google.com," + GOOGLE,
+
+    // Antigravity / Google account authentication and Code Assist endpoints.
+    // Restored from the four explicit rules previously prepared in Clash1.
+    "DOMAIN,accounts.google.com," + GOOGLE,
+    "DOMAIN,oauth2.googleapis.com," + GOOGLE,
+    "DOMAIN,cloudcode-pa.googleapis.com," + GOOGLE,
+    "DOMAIN,daily-cloudcode-pa.googleapis.com," + GOOGLE,
+
     "DOMAIN-SUFFIX,google.com," + GOOGLE,
     "DOMAIN-SUFFIX,google.com.hk," + GOOGLE,
     "DOMAIN-SUFFIX,googleapis.com," + GOOGLE,
@@ -510,6 +518,61 @@ function main(config, profileName) {
     "DOMAIN-KEYWORD,generativelanguage," + GOOGLE,
     "DOMAIN-KEYWORD,youtube," + GOOGLE,
     "DOMAIN-KEYWORD,google," + GOOGLE,
+
+    // ============================================================================
+    // META ECOSYSTEM — VISUALLY SEPARATE FROM THE GOOGLE RULES ABOVE
+    // All Meta services share the existing Google+Meta selector; no new group.
+    // ============================================================================
+    // Meta identity, corporate services, and Meta AI / Muse / developer endpoints.
+    "DOMAIN-SUFFIX,meta.com," + GOOGLE,
+    "DOMAIN-SUFFIX,atmeta.com," + GOOGLE,
+    "DOMAIN-SUFFIX,meta.ai," + GOOGLE,
+    "DOMAIN-SUFFIX,muse.ai," + GOOGLE,
+    "DOMAIN-SUFFIX,metaaiusercontent.com," + GOOGLE,
+    "DOMAIN-SUFFIX,metaaivm.com," + GOOGLE,
+    "DOMAIN-SUFFIX,llama.com," + GOOGLE,
+    "DOMAIN-SUFFIX,vibes.ai," + GOOGLE,
+
+    // Facebook and its first-party static/media delivery domains.
+    "DOMAIN-SUFFIX,facebook.com," + GOOGLE,
+    "DOMAIN-SUFFIX,facebook.net," + GOOGLE,
+    "DOMAIN-SUFFIX,facebookmail.com," + GOOGLE,
+    "DOMAIN-SUFFIX,fb.com," + GOOGLE,
+    "DOMAIN-SUFFIX,fb.me," + GOOGLE,
+    "DOMAIN-SUFFIX,fb.watch," + GOOGLE,
+    "DOMAIN-SUFFIX,fbcdn.com," + GOOGLE,
+    "DOMAIN-SUFFIX,fbcdn.net," + GOOGLE,
+    "DOMAIN-SUFFIX,fbsbx.com," + GOOGLE,
+    "DOMAIN-SUFFIX,fbsbx.net," + GOOGLE,
+
+    // Instagram.
+    "DOMAIN-SUFFIX,instagram.com," + GOOGLE,
+    "DOMAIN-SUFFIX,cdninstagram.com," + GOOGLE,
+    "DOMAIN-SUFFIX,ig.me," + GOOGLE,
+    "DOMAIN-SUFFIX,igcdn.com," + GOOGLE,
+    "DOMAIN-SUFFIX,igtv.com," + GOOGLE,
+
+    // Messenger.
+    "DOMAIN-SUFFIX,messenger.com," + GOOGLE,
+    "DOMAIN-SUFFIX,fbmessenger.com," + GOOGLE,
+    "DOMAIN-SUFFIX,m.me," + GOOGLE,
+
+    // Threads.
+    "DOMAIN-SUFFIX,threads.com," + GOOGLE,
+    "DOMAIN-SUFFIX,threads.net," + GOOGLE,
+
+    // WhatsApp.
+    "DOMAIN-SUFFIX,whatsapp.com," + GOOGLE,
+    "DOMAIN-SUFFIX,whatsapp.net," + GOOGLE,
+    "DOMAIN-SUFFIX,whatsappbrand.com," + GOOGLE,
+    "DOMAIN-SUFFIX,wa.me," + GOOGLE,
+
+    // Meta Quest / legacy Oculus services.
+    "DOMAIN-SUFFIX,oculus.com," + GOOGLE,
+    "DOMAIN-SUFFIX,oculuscdn.com," + GOOGLE,
+    "DOMAIN-SUFFIX,oculusvr.com," + GOOGLE,
+    "DOMAIN-SUFFIX,oculusconnect.com," + GOOGLE,
+    "DOMAIN-SUFFIX,ocul.us," + GOOGLE,
 
     // TikTok
     "DOMAIN-SUFFIX,tiktok.com," + TIKTOK,

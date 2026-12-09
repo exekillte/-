@@ -1,3 +1,25 @@
+## 2026-12-10.1 — Google + Meta 合并分流与 Antigravity / Muse 域名补充
+
+### Changed
+- 将顶层 Google 选择器由 `🌐 Google` 更名为 `🌐 Google+Meta`；保留原 🌐 图标、`♻️ Google自动` 子组、URLTest 类型、候选地区和健康检查参数，不新增第二个策略组。
+- 恢复 Clash1 中此前单独整理的四条 Google / Antigravity 规则：`accounts.google.com`、`oauth2.googleapis.com`、`cloudcode-pa.googleapis.com`、`daily-cloudcode-pa.googleapis.com`；显式规则放在宽泛 Google 后缀规则之前。
+- 新增 Meta 主要产品域名：Meta / Meta AI / Muse / Muse Code 相关入口，以及 Facebook、Instagram、Messenger、Threads、WhatsApp、Meta Quest / Oculus。
+- 在源代码中将 Meta 规则放入独立的大型注释分隔区，与上方 Google / Gemini / YouTube 规则肉眼区分；两者仍指向同一个 `🌐 Google+Meta` 策略组。
+- 不修改节点地区池、自动测速探测地址、健康检查间隔、其他业务组、国内直连和国际默认兜底规则。
+
+### Rationale
+- Antigravity 的 Google 登录与 Code Assist 请求需要明确命中 Google 代理组；恢复四条显式规则便于审查与后续排障，即使其中部分域名也被现有 Google 后缀规则覆盖。
+- Meta 的产品入口分布在多个独立注册域名下，不能仅依赖 `facebook.com`。本版使用可识别的主要产品域名白名单，不导入包含大量历史域名和拼写变体的完整宽泛列表。
+- Muse 的 `muse.ai`、Meta AI 的 `meta.ai`、Meta 开发者入口 `dev.meta.ai`（由 `meta.ai` 后缀覆盖）及模型资源域名均纳入同一策略组。
+- 代理分流只决定请求使用哪个出口，不会绕过 Meta 对 Muse 的账号资格、灰度测试或地区开放限制。
+
+### Validation
+- JavaScript 语法编译通过。
+- 使用模拟订阅执行扩展，确认 `🌐 Google+Meta` 顶层组存在、图标保留、默认子组仍为 `♻️ Google自动`，旧 `🌐 Google` 名称不再出现。
+- 回归测试覆盖四条显式 Google / Antigravity 规则、Meta 主要产品域名、规则区块顺序、国内/国际规则优先级及既有业务组。
+- 确认原始机场 `proxies` 节点数组未被修改。
+- 未在用户实际机场订阅上验证所有 Meta 服务、Muse 登录与媒体资源；`♻️ Google自动` 的健康检查仍只探测 Google 204，不代表 Meta/Muse 服务可用性。
+
 ## 2026-12-02.1 — 广工商网校域名国内直连
 
 ### Changed
